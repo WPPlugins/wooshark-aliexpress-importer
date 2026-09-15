@@ -2,9 +2,9 @@
 Contributors: wooebayimporter@gmail.com
 Tags: aliexpress, dropshipping, ecommerce, product import, affiliate marketing
 Requires at least: 5.0
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://sharkdropship.com/donate
@@ -125,6 +125,20 @@ Yes, you can save products as drafts and test them before publishing to your liv
 3. Chrome extension in action on AliExpress
 4. Product import and customization interface
 5. Performance tracking and revenue analytics
+6. Advanced product customization tools
+7. Bulk import capabilities
+8. Revenue tracking and analytics
+9. Complete store management interface
+
+[screenshot-1.png]
+[screenshot-2.png]
+[screenshot-3.png]
+[screenshot-4.png]
+[screenshot-5.png]
+[screenshot-6.png]
+[screenshot-7.png]
+[screenshot-8.png]
+[screenshot-9.png]
 
 == Changelog ==
 

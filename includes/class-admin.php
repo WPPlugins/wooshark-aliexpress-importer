@@ -36,7 +36,7 @@ class Sharkdropship_Admin {
             'manage_options',
             'sharkdropship',
             array( $this, 'sharkdropship_admin_page' ),
-            'dashicons-cart',
+            SHARKDROPSHIP_PLUGIN_URL . 'images/aliexpress-icon.svg',
             30
         );
     }

@@ -3,7 +3,7 @@
  * Plugin Name: Sharkdropship for AliExpress
  * Plugin URI: https://sharkdropship.com
  * Description: Complete AliExpress dropshipping solution. Import products, manage inventory, and automate your dropshipping business with ease.
- * Version: 3.0.0
+ * Version: 3.0.1
  * Author: Sharkdropship Team
  * Author URI: https://sharkdropship.com
  * Contributors: sharkdropship
@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'SHARKDROPSHIP_VERSION', '3.0.0' );
+define( 'SHARKDROPSHIP_VERSION', '3.0.1' );
 define( 'SHARKDROPSHIP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SHARKDROPSHIP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SHARKDROPSHIP_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );

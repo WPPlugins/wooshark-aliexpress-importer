@@ -21,6 +21,7 @@ class Sharkdropship_Admin {
     public function __construct() {
         add_action( 'admin_menu', array( $this, 'add_sharkdropship_admin_menu' ) );
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_sharkdropship_admin_scripts' ) );
+        add_action( 'admin_notices', array( $this, 'sharkdropship_extension_onboarding_notice' ) );
         add_action( 'wp_ajax_sharkdropship_get_products', array( $this, 'sharkdropship_ajax_get_products' ) );
         add_action( 'wp_ajax_sharkdropship_update_views', array( $this, 'sharkdropship_ajax_update_views' ) );
         add_action( 'wp_ajax_sharkdropship_dismiss_notice', array( $this, 'sharkdropship_ajax_dismiss_notice' ) );
@@ -76,6 +77,44 @@ class Sharkdropship_Admin {
     }
     
     /**
+     * Admin onboarding notice: this plugin works together with the Chrome extension
+     *
+     * Shown on admin screens until dismissed. Dismissal is stored in the same
+     * user meta as the dashboard extension notice and saved through the same
+     * AJAX handler (sharkdropship_ajax_dismiss_notice, notice "chrome_extension").
+     */
+    public function sharkdropship_extension_onboarding_notice() {
+        // Only show to users who can manage the plugin
+        if ( ! current_user_can( 'manage_options' ) ) {
+            return;
+        }
+
+        // Do not show once dismissed (same user meta as the dashboard notice)
+        if ( get_user_meta( get_current_user_id(), 'sharkdropship_extension_notice_dismissed', true ) ) {
+            return;
+        }
+        ?>
+        <div class="notice notice-info is-dismissible sharkdropship-extension-onboarding-notice">
+            <p>
+                <?php esc_html_e( 'This plugin works together with the free SharkDropship Chrome extension: the extension imports products from AliExpress, this plugin manages them in your WooCommerce store.', 'sharkdropship-aliexpress-woocommerce' ); ?>
+                <a href="https://chromewebstore.google.com/detail/djllcpoailebhlpeligendbbhommfnin" target="_blank" rel="noopener" class="button button-primary" style="margin-left: 10px;"><?php esc_html_e( 'Install the Chrome extension', 'sharkdropship-aliexpress-woocommerce' ); ?></a>
+            </p>
+            <script>
+            jQuery( function( $ ) {
+                $( '.sharkdropship-extension-onboarding-notice' ).on( 'click', '.notice-dismiss', function() {
+                    $.post( ajaxurl, {
+                        action: 'sharkdropship_dismiss_notice',
+                        nonce: '<?php echo esc_js( wp_create_nonce( 'sharkdropship_nonce' ) ); ?>',
+                        notice: 'chrome_extension'
+                    } );
+                } );
+            } );
+            </script>
+        </div>
+        <?php
+    }
+
+    /**
      * Admin page content
      */
     public function sharkdropship_admin_page() {
@@ -119,7 +158,28 @@ class Sharkdropship_Admin {
         ?>
         <div class="wrap">
             <h1 class="wp-heading-inline"><?php esc_html_e( 'Sharkdropship Dashboard', 'sharkdropship-aliexpress-woocommerce' ); ?></h1>
-            
+
+            <!-- Get started in 3 steps -->
+            <div class="card sharkdropship-get-started" style="max-width: none; margin-top: 15px;">
+                <h2><?php esc_html_e( 'Get started in 3 steps', 'sharkdropship-aliexpress-woocommerce' ); ?></h2>
+                <div class="sharkdropship-get-started-steps" style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <div class="sharkdropship-get-started-step" style="flex: 1; min-width: 220px;">
+                        <h3><?php esc_html_e( '1. Install the Chrome extension', 'sharkdropship-aliexpress-woocommerce' ); ?></h3>
+                        <p><?php esc_html_e( 'Sharkdropship imports products through its free Chrome extension. Install it first: importing is not possible without it.', 'sharkdropship-aliexpress-woocommerce' ); ?></p>
+                        <a href="https://chromewebstore.google.com/detail/djllcpoailebhlpeligendbbhommfnin" target="_blank" rel="noopener" class="button button-primary"><?php esc_html_e( 'Install the Chrome extension', 'sharkdropship-aliexpress-woocommerce' ); ?></a>
+                    </div>
+                    <div class="sharkdropship-get-started-step" style="flex: 1; min-width: 220px;">
+                        <h3><?php esc_html_e( '2. Watch the 2-minute tutorial', 'sharkdropship-aliexpress-woocommerce' ); ?></h3>
+                        <p><?php esc_html_e( 'See how to import your first product, step by step, in the video tutorial.', 'sharkdropship-aliexpress-woocommerce' ); ?></p>
+                        <a href="https://youtu.be/Ei33_N1QfjQ" target="_blank" rel="noopener" class="button button-secondary"><?php esc_html_e( 'Watch the tutorial', 'sharkdropship-aliexpress-woocommerce' ); ?></a>
+                    </div>
+                    <div class="sharkdropship-get-started-step" style="flex: 1; min-width: 220px;">
+                        <h3><?php esc_html_e( '3. Import your first product from AliExpress', 'sharkdropship-aliexpress-woocommerce' ); ?></h3>
+                        <p><?php esc_html_e( 'Open any AliExpress product page and click the Sharkdropship button: the product appears here, in your WooCommerce store.', 'sharkdropship-aliexpress-woocommerce' ); ?></p>
+                    </div>
+                </div>
+            </div>
+
             <?php if ( $total_products === 0 && empty( $search_query ) ) : ?>
             <!-- Admin notice for no products -->
             <div class="notice notice-info is-dismissible">

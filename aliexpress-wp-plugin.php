@@ -1,19 +1,19 @@
 <?php
 /**
- * Plugin Name: Sharkdropship for AliExpress
+ * Plugin Name: Sharkdropship for AliExpress – Dropshipping & Product Importer for WooCommerce
  * Plugin URI: https://sharkdropship.com
- * Description: Complete AliExpress dropshipping solution. Import products, manage inventory, and automate your dropshipping business with ease.
- * Version: 3.0.1
+ * Description: AliExpress dropshipping for WooCommerce. Import products in one click with the free SharkDropship Chrome extension and manage them in WordPress.
+ * Version: 3.1.0
  * Author: Sharkdropship Team
  * Author URI: https://sharkdropship.com
  * Contributors: sharkdropship
  * Text Domain: sharkdropship-aliexpress-woocommerce
  * Domain Path: /languages
  * Requires at least: 5.0
- * Tested up to: 6.9
+ * Tested up to: 7.0
  * Requires PHP: 7.4
  * WC requires at least: 5.0
- * WC tested up to: 8.0
+ * WC tested up to: 11.3
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Network: false
@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'SHARKDROPSHIP_VERSION', '3.0.1' );
+define( 'SHARKDROPSHIP_VERSION', '3.1.0' );
 define( 'SHARKDROPSHIP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SHARKDROPSHIP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SHARKDROPSHIP_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );

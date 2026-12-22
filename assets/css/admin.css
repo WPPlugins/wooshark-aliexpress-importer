@@ -1595,3 +1595,616 @@
         justify-content: center;
     }
 } 
+/* ==========================================================================
+   SHARKDROPSHIP BRAND THEME — v3.2.0 design refresh
+   --------------------------------------------------------------------------
+   Override layer appended on top of the original stylesheet. No original
+   selector was removed or renamed: the rules below restyle the existing
+   markup purely through the cascade, using the SharkDropship charter shared
+   with the Chrome extension v3.4.0 and sharkdropship.com:
+   indigo #4f46e5 -> violet #7c3aed gradient, slate text (#0f172a / #475569),
+   white surfaces, 10-16px radii, soft shadows.
+   This stylesheet is only enqueued on the Sharkdropship admin page.
+   ========================================================================== */
+
+:root {
+    --sd-indigo: #4f46e5;
+    --sd-indigo-dark: #4338ca;
+    --sd-violet: #7c3aed;
+    --sd-violet-dark: #6d28d9;
+    --sd-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --sd-gradient-hover: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+    --sd-ink: #0f172a;
+    --sd-slate: #475569;
+    --sd-slate-dark: #334155;
+    --sd-border: #e2e8f0;
+    --sd-border-strong: #cbd5e1;
+    --sd-surface-soft: #f8fafc;
+    --sd-indigo-soft: #eef2ff;
+    --sd-shadow-soft: 0 1px 3px rgba(15, 23, 42, 0.05), 0 10px 30px rgba(15, 23, 42, 0.05);
+    --sd-shadow-brand: 0 8px 24px rgba(79, 70, 229, 0.28);
+}
+
+/* --- Admin menu icon: brand-tinted highlight --- */
+#adminmenu .toplevel_page_sharkdropship:hover .wp-menu-image::before,
+#adminmenu .toplevel_page_sharkdropship.current .wp-menu-image::before {
+    color: #a5b4fc;
+}
+
+/* --- Page header --- */
+.wrap h1.wp-heading-inline {
+    display: block;
+    color: var(--sd-ink);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    padding-bottom: 12px;
+    background: var(--sd-gradient) left bottom / 72px 4px no-repeat;
+}
+
+/* --- Buttons (page-wide) --- */
+.wrap .button:not(.button-primary) {
+    background: #ffffff;
+    border: 1px solid var(--sd-border-strong);
+    border-radius: 10px;
+    color: var(--sd-slate-dark);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.wrap .button:not(.button-primary):hover {
+    background: #ffffff;
+    border-color: #a5b4fc;
+    color: var(--sd-indigo);
+}
+
+.wrap .button-primary,
+.sharkdropship-extension-onboarding-notice .button-primary {
+    background: var(--sd-gradient);
+    border-color: transparent;
+    border-radius: 10px;
+    color: #ffffff;
+    box-shadow: var(--sd-shadow-brand);
+    text-shadow: none;
+    font-weight: 600;
+}
+
+.wrap .button-primary:hover,
+.wrap .button-primary:focus,
+.sharkdropship-extension-onboarding-notice .button-primary:hover,
+.sharkdropship-extension-onboarding-notice .button-primary:focus {
+    background: var(--sd-gradient-hover);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 10px 28px rgba(79, 70, 229, 0.35);
+    transform: translateY(-1px);
+}
+
+.wrap .button-primary:active,
+.sharkdropship-extension-onboarding-notice .button-primary:active {
+    background: var(--sd-gradient-hover);
+    border-color: transparent;
+    color: #ffffff;
+    transform: none;
+}
+
+/* --- Onboarding notice (global admin notice) --- */
+.sharkdropship-extension-onboarding-notice {
+    background: #ffffff;
+    border: 1px solid var(--sd-border);
+    border-left: 4px solid var(--sd-indigo);
+    border-radius: 12px;
+    box-shadow: var(--sd-shadow-soft);
+    padding: 12px 16px;
+}
+
+.sharkdropship-extension-onboarding-notice p {
+    color: var(--sd-slate-dark);
+    font-size: 13.5px;
+}
+
+/* --- Get started in 3 steps --- */
+.card.sharkdropship-get-started {
+    border: 1px solid var(--sd-border);
+    border-radius: 16px;
+    box-shadow: var(--sd-shadow-soft);
+    padding: 26px 28px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card.sharkdropship-get-started::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--sd-gradient);
+}
+
+.card.sharkdropship-get-started h2 {
+    color: var(--sd-ink);
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.sharkdropship-get-started-step {
+    background: var(--sd-surface-soft);
+    border: 1px solid var(--sd-border);
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+
+.sharkdropship-get-started-step h3 {
+    color: var(--sd-indigo);
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 0;
+}
+
+.sharkdropship-get-started-step p {
+    color: var(--sd-slate);
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+/* --- Chrome extension notice: brand gradient instead of red/pink --- */
+.aliexpress-extension-notice {
+    background: var(--sd-gradient);
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(79, 70, 229, 0.28);
+    animation: none;
+}
+
+.aliexpress-extension-notice .notice-badge {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: none;
+}
+
+.aliexpress-extension-notice .benefit-item .dashicons {
+    color: #a7f3d0;
+}
+
+.aliexpress-extension-notice .notice-actions .button-primary {
+    background: #ffffff;
+    color: var(--sd-indigo);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.aliexpress-extension-notice .notice-actions .button-primary:hover {
+    background: var(--sd-indigo-soft);
+    color: var(--sd-indigo-dark);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22);
+}
+
+/* --- Metrics cards --- */
+.metric-card {
+    border: 1px solid var(--sd-border);
+    border-radius: 14px;
+    box-shadow: var(--sd-shadow-soft);
+    padding: 22px;
+}
+
+.metric-card:hover {
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05), 0 16px 36px rgba(79, 70, 229, 0.12);
+}
+
+.metric-icon {
+    background: var(--sd-gradient);
+    border-radius: 12px;
+    width: 52px;
+    height: 52px;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.30);
+}
+
+.metric-value {
+    color: var(--sd-ink);
+}
+
+.metric-label {
+    color: var(--sd-slate);
+}
+
+/* --- Stats bar --- */
+.sharkdropship-stats {
+    background: #ffffff;
+    border: 1px solid var(--sd-border);
+    border-left: 4px solid var(--sd-indigo);
+    border-radius: 12px;
+    box-shadow: var(--sd-shadow-soft);
+    padding: 14px 18px;
+}
+
+.sharkdropship-stats p {
+    color: var(--sd-slate-dark);
+}
+
+/* --- Products table --- */
+.wp-list-table {
+    background: #ffffff;
+    border: 1px solid var(--sd-border);
+    border-radius: 14px;
+    box-shadow: var(--sd-shadow-soft);
+    overflow: hidden;
+}
+
+.wp-list-table thead th {
+    background: var(--sd-surface-soft);
+    color: var(--sd-slate-dark);
+    border-bottom: 1px solid var(--sd-border);
+    padding: 14px 16px;
+}
+
+.wp-list-table tbody td {
+    padding: 16px;
+}
+
+.wp-list-table tbody tr {
+    animation: none;
+}
+
+.wp-list-table tbody tr:hover {
+    background: #f5f7ff;
+    transform: none;
+    box-shadow: none;
+}
+
+.wp-list-table .column-title .row-title {
+    color: var(--sd-indigo);
+}
+
+.wp-list-table .column-title .row-title:hover,
+.wp-list-table tbody tr:hover .row-title {
+    color: var(--sd-violet);
+}
+
+.wp-list-table .row-actions {
+    color: var(--sd-slate);
+}
+
+/* Status / views / sales as modern pills */
+.wp-list-table .column-status .post-state {
+    background: var(--sd-indigo-soft);
+    color: var(--sd-indigo);
+    border-radius: 999px;
+    padding: 3px 10px;
+}
+
+.wp-list-table .column-views .views-count {
+    background: var(--sd-indigo-soft);
+    border: 1px solid #e0e7ff;
+    color: var(--sd-indigo);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    min-width: 0;
+}
+
+.wp-list-table .column-views .views-count::before {
+    content: none;
+}
+
+.wp-list-table .column-sales .sales-count {
+    color: #059669;
+}
+
+.wp-list-table .column-sales .sales-count::before {
+    content: none;
+}
+
+.wp-list-table .column-sales .sales-revenue,
+.wp-list-table .column-sales .sales-revenue small {
+    color: #059669;
+}
+
+/* Table action buttons */
+.wp-list-table .column-actions .button {
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.wp-list-table .column-actions .button-aliexpress,
+.wp-list-table .column-actions .button-preview {
+    background: #ffffff;
+    border: 1px solid var(--sd-border);
+    color: var(--sd-slate);
+}
+
+.wp-list-table .column-actions .button-aliexpress:hover,
+.wp-list-table .column-actions .button-preview:hover {
+    background: #ffffff;
+    border-color: #c7d2fe;
+    color: var(--sd-indigo);
+}
+
+.wp-list-table .column-actions .button-edit {
+    background: var(--sd-gradient);
+    border: 1px solid transparent;
+    color: #ffffff;
+}
+
+.wp-list-table .column-actions .button-edit:hover {
+    background: var(--sd-gradient-hover);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.30);
+}
+
+/* Product thumbnails */
+.product-thumb-admin-img,
+.product-thumb-admin-placeholder {
+    border-radius: 10px;
+    border-color: var(--sd-border);
+}
+
+/* --- Filter bar --- */
+.tablenav.top {
+    border-bottom: 1px solid var(--sd-border);
+}
+
+.tablenav.bottom {
+    border-top: 1px solid var(--sd-border);
+}
+
+.tablenav .alignleft.actions input[type="text"],
+.tablenav .alignleft.actions select {
+    border: 1px solid var(--sd-border-strong);
+    border-radius: 8px;
+    padding: 7px 10px;
+}
+
+.tablenav .alignleft.actions input[type="text"]:focus,
+.tablenav .alignleft.actions select:focus {
+    border-color: var(--sd-indigo);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    outline: 2px solid transparent;
+}
+
+/* --- Pagination --- */
+.tablenav-pages {
+    background: transparent;
+    border-top: none;
+    padding: 16px 0;
+}
+
+.tablenav-pages .page-numbers {
+    border: 1px solid var(--sd-border);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--sd-slate-dark);
+}
+
+.tablenav-pages .page-numbers:hover {
+    background: var(--sd-gradient);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: var(--sd-shadow-brand);
+}
+
+.tablenav-pages .page-numbers.current {
+    background: var(--sd-gradient);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: var(--sd-shadow-brand);
+}
+
+/* --- No products state: brand gradient --- */
+.no-products-state {
+    background: var(--sd-gradient);
+    box-shadow: 0 16px 40px rgba(79, 70, 229, 0.28);
+}
+
+.step-number {
+    background: #ffffff;
+    color: var(--sd-indigo);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.no-products-actions .button-primary {
+    background: #ffffff;
+    color: var(--sd-indigo);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.no-products-actions .button-primary:hover {
+    background: var(--sd-indigo-soft);
+    color: var(--sd-indigo-dark);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22);
+}
+
+/* --- Focus states --- */
+.wp-list-table .button:focus,
+.tablenav input:focus,
+.tablenav select:focus {
+    outline: 2px solid var(--sd-indigo);
+    outline-offset: 2px;
+}
+
+/* --- Legacy blocks kept on the same charter (markup not used by the
+       current dashboard, aligned for coherence) --- */
+.aliexpress-wp-plugin-header {
+    background: var(--sd-gradient);
+    box-shadow: 0 20px 40px rgba(79, 70, 229, 0.18);
+}
+
+.aliexpress-wp-plugin-filters .filter-group input[type="text"]:focus,
+.aliexpress-wp-plugin-filters .filter-group select:focus {
+    border-color: var(--sd-indigo);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.aliexpress-wp-plugin-filters .button-primary {
+    background: var(--sd-gradient);
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+}
+
+.aliexpress-wp-plugin-filters .button-primary:hover {
+    box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+}
+
+.tablenav-pages .page-numbers:hover {
+    border-color: transparent;
+}
+
+.aliexpress-wp-plugin-table-container::-webkit-scrollbar-thumb {
+    background: var(--sd-gradient);
+}
+
+/* --- Dark mode parity for the selectors the original dark block covered --- */
+@media (prefers-color-scheme: dark) {
+    .wp-list-table thead th {
+        background: #1e293b;
+        color: #e2e8f0;
+        border-bottom-color: #334155;
+    }
+
+    .tablenav-pages .page-numbers {
+        background: #334155;
+        border-color: #475569;
+        color: #e2e8f0;
+    }
+
+    .tablenav-pages .page-numbers:hover,
+    .tablenav-pages .page-numbers.current {
+        background: var(--sd-gradient);
+        border-color: transparent;
+        color: #ffffff;
+    }
+}
+
+/* ==========================================================================
+   BRAND THEME — PART 2: micro-interactions & typography (v3.2.0)
+   Smooth state changes, careful focus rings and a clearer type hierarchy.
+   Same rule as part 1: overrides only, no original selector removed.
+   ========================================================================== */
+
+/* Type rendering + hierarchy */
+.wrap {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.wrap ::selection {
+    background: #c7d2fe;
+    color: var(--sd-ink);
+}
+
+.metric-value {
+    font-size: 28px;
+    letter-spacing: -0.02em;
+}
+
+.card.sharkdropship-get-started h2,
+.no-products-text h2 {
+    letter-spacing: -0.01em;
+}
+
+/* Fluid transitions on every interactive element of the page */
+.wrap .button,
+.sharkdropship-extension-onboarding-notice .button-primary,
+.metric-card,
+.metric-icon,
+.sharkdropship-get-started-step,
+.wp-list-table tbody tr,
+.wp-list-table .column-title .row-title,
+.tablenav .alignleft.actions input[type="text"],
+.tablenav .alignleft.actions select,
+.tablenav-pages .page-numbers,
+.product-thumb-admin-img {
+    transition: background-color 0.2s ease, border-color 0.2s ease,
+        color 0.2s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+/* Pressed feedback on primary actions */
+.wrap .button-primary:active,
+.wp-list-table .column-actions .button-edit:active {
+    transform: translateY(1px) scale(0.99);
+}
+
+/* Metric icon gently grows when its card is hovered */
+.metric-card:hover .metric-icon {
+    transform: scale(1.06) rotate(-3deg);
+}
+
+/* Getting-started steps: quiet lift + brand border on hover */
+.sharkdropship-get-started-step:hover {
+    border-color: #c7d2fe;
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.10);
+    transform: translateY(-2px);
+}
+
+/* Product titles: underline sweeps in on hover */
+.wp-list-table .column-title .row-title {
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 2px;
+    background-repeat: no-repeat;
+    background-position: left calc(100% - 1px);
+    padding-bottom: 2px;
+}
+
+.wp-list-table .column-title .row-title:hover {
+    background-size: 100% 2px;
+}
+
+/* Filter fields: border warms up on hover, before the focus ring */
+.tablenav .alignleft.actions input[type="text"]:hover,
+.tablenav .alignleft.actions select:hover {
+    border-color: #a5b4fc;
+}
+
+/* Keyboard focus: one consistent, clearly visible ring */
+.wrap .button:focus-visible,
+.wrap a:focus-visible,
+.tablenav input:focus-visible,
+.tablenav select:focus-visible,
+.tablenav-pages .page-numbers:focus-visible {
+    outline: 2px solid var(--sd-indigo);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+/* Soft entrance for the two blocks at the top of the page */
+@keyframes sd-fade-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card.sharkdropship-get-started {
+    animation: sd-fade-slide-in 0.35s ease-out both;
+}
+
+.aliexpress-extension-notice {
+    animation: sd-fade-slide-in 0.35s ease-out 0.05s both;
+}
+
+/* Respect users who ask for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .wrap .button,
+    .metric-card,
+    .metric-icon,
+    .sharkdropship-get-started-step,
+    .wp-list-table tbody tr,
+    .tablenav-pages .page-numbers {
+        transition: none;
+    }
+
+    .card.sharkdropship-get-started,
+    .aliexpress-extension-notice {
+        animation: none;
+    }
+}

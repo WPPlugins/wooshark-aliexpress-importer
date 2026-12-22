@@ -4,7 +4,7 @@ Tags: aliexpress, dropshipping, woocommerce, import products, dropship
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 3.1.0
+Stable tag: 3.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://sharkdropship.com/donate
@@ -130,6 +130,10 @@ Yes, you can use the plugin's support forum on WordPress.org, watch the video tu
 
 == Changelog ==
 
+= 3.2.0 =
+* New plugin icon on the WordPress.org listing (128×128 and 256×256)
+* Modernized the admin design: new SharkDropship brand theme (indigo-to-violet gradient, white rounded cards, softer shadows) across the dashboard, metrics cards, product table and getting-started guide
+
 = 3.1.0 =
 * Added a "Get started in 3 steps" guide at the top of the plugin dashboard
 * Added an admin notice explaining that the free SharkDropship Chrome extension is required to import products, with a direct install link
@@ -145,6 +149,9 @@ Yes, you can use the plugin's support forum on WordPress.org, watch the video tu
 * Automated pricing tools
 
 == Upgrade Notice ==
+
+= 3.2.0 =
+Adds a new plugin icon and refreshes the admin design with the SharkDropship brand theme. No changes to product import.
 
 = 3.1.0 =
 Adds a getting-started guide and a clearer explanation of the required Chrome extension. No changes to product import.
